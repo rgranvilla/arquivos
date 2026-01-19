@@ -1,0 +1,148 @@
+---
+#------------------------------------------------------------------------------
+# Shared Links (anchors)
+
+anchorLinks:
+  - link: &grafana-home
+      url: "https://grafana.com/"
+      params: "time"
+
+#------------------------------------------------------------------------------
+# Panel Config
+
+cellIdPreamble: "cell-"
+
+cells:
+
+  # ---------------------------------------------------------------------------
+  # Saldo Campanha
+
+  saldo_campanha:
+    dataRef: "saldo_campanha"
+    label:
+      separator: "cr"
+      units: "currencyBRL"
+      decimalPoints: 2
+    labelColor:
+      thresholds:
+        - { color: "green", level: 0 }
+        - { color: "orange", level: 100000 }
+        - { color: "red", level: 500000 }
+    link: *grafana-home
+
+  # ---------------------------------------------------------------------------
+  # PixOut no Período
+
+  pixout_periodo:
+    dataRef: "pixout_valor_total"
+    label:
+      separator: "cr"
+      units: "currencyBRL"
+      decimalPoints: 2
+    labelColor:
+      thresholds:
+        - { color: "green", level: 0 }
+        - { color: "orange", level: 50000 }
+        - { color: "red", level: 150000 }
+    link: *grafana-home
+
+  # Quantidade PixOut (linha auxiliar)
+  pixout_periodo_qtd:
+    dataRef: "pixout_qtd"
+    label:
+      separator: "colon"
+      units: "none"
+      decimalPoints: 0
+
+  # ---------------------------------------------------------------------------
+  # Agrupador de Trades
+
+  agrupador_trades:
+    dataRef: "agrupador_valor_total"
+    label:
+      separator: "cr"
+      units: "currencyBRL"
+      decimalPoints: 2
+    fillColor:
+      thresholds:
+        - { color: "light-blue", level: 0 }
+        - { color: "orange", level: 100000 }
+        - { color: "red", level: 300000 }
+    link: *grafana-home
+
+  agrupador_trades_qtd:
+    dataRef: "agrupador_qtd"
+    label:
+      separator: "colon"
+      units: "none"
+      decimalPoints: 0
+
+  # ---------------------------------------------------------------------------
+  # PixIn no Período
+
+  pixin_periodo:
+    dataRef: "pixin_valor_total"
+    label:
+      separator: "cr"
+      units: "currencyBRL"
+      decimalPoints: 2
+    labelColor:
+      thresholds:
+        - { color: "green", level: 0 }
+        - { color: "orange", level: 50000 }
+        - { color: "red", level: 150000 }
+    link: *grafana-home
+
+  pixin_periodo_qtd:
+    dataRef: "pixin_qtd"
+    label:
+      separator: "colon"
+      units: "none"
+      decimalPoints: 0
+
+  # ---------------------------------------------------------------------------
+  # Trades / Wallets
+
+  trades_wallet:
+    dataRef: "wallet_saldo_total"
+    label:
+      separator: "cr"
+      units: "none"
+      decimalPoints: 2
+    labelColor:
+      thresholds:
+        - { color: "green", level: 0 }
+        - { color: "orange", level: 1 }
+    link: *grafana-home
+
+  # ---------------------------------------------------------------------------
+  # USDC -> BBRL
+
+  usdc_bbrl:
+    dataRef: "usdc_bbrl_aberto"
+    label:
+      separator: "pipe"
+      units: "none"
+      decimalPoints: 0
+    fillColor:
+      thresholds:
+        - { color: "green", level: 0 }
+        - { color: "orange", level: 10 }
+        - { color: "red", level: 50 }
+    link: *grafana-home
+
+  # ---------------------------------------------------------------------------
+  # BBRL -> BRL
+
+  bbrl_brl:
+    dataRef: "bbrl_brl_aberto"
+    label:
+      separator: "pipe"
+      units: "none"
+      decimalPoints: 0
+    fillColor:
+      thresholds:
+        - { color: "green", level: 0 }
+        - { color: "orange", level: 10 }
+        - { color: "red", level: 50 }
+    link: *grafana-home
